@@ -1,0 +1,9 @@
+{
+  "name": "task-project-week1",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Week 1 Discovery & UI/UX Homepage Design Blueprint",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

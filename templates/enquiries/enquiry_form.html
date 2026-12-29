@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Submit Enquiry — AlbertDavidPIMS{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow-pill">Contact Desk</span>
+        <h1 class="page-title">Submit an Enquiry</h1>
+        <p class="page-lead">Contact our pharmaceutical, quality, or distribution desk. All fields are validated before submission.</p>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% include "includes/form_fields.html" with form=form %}
+        <button type="submit" class="btn btn-primary btn-lg">Submit Enquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

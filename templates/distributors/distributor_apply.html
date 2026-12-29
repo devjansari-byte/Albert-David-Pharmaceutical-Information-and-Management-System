@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Distributor Onboarding — AlbertDavidPIMS{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow-pill">Partner Onboarding</span>
+        <h1 class="page-title">Apply as an Authorized Distributor</h1>
+        <p class="page-lead">Submit your organization details and valid drug license number for administration review.</p>
+      </div>
+      <a href="{% url 'distributors:list' %}" class="btn btn-secondary btn-sm">View Approved Directory</a>
+    </div>
+
+    <div class="form-card">
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% include "includes/form_fields.html" with form=form %}
+        <button type="submit" class="btn btn-primary btn-lg">Submit Application</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Portal — AlbertDavidPIMS{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow-pill">Customer Portal</span>
+        <h1 class="page-title">Welcome, {{ user.get_full_name|default:user.username }}</h1>
+        <p class="page-lead">Manage your buyer/organization profile and review enquiries linked to {{ user.email|default:"your account" }}.</p>
+      </div>
+      <form method="post" action="{% url 'customers:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-secondary btn-sm">Sign Out</button>
+      </form>
+    </div>
+
+    <div class="card-grid card-grid--2">
+      <div class="form-card" style="max-width: none;">
+        <h2 class="card-title" style="margin-bottom: 14px;">Organization Profile</h2>
+        <form method="post" novalidate>
+          {% csrf_token %}
+          {% include "includes/form_fields.html" with form=form %}
+          <button type="submit" class="btn btn-primary btn-sm">Save Profile</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h2 class="card-title">Your Enquiries</h2>
+          <a href="{% url 'enquiries:create' %}" class="btn btn-secondary btn-sm">New Enquiry</a>
+        </div>
+        {% if enquiries %}
+          <div class="table-wrap" style="margin-top: 10px;">
+            <table>
+              <thead>
+                <tr><th>Type</th><th>Status</th><th>Date</th></tr>
+              </thead>
+              <tbody>
+                {% for eq in enquiries %}
+                  <tr>
+                    <td>{{ eq.get_enquiry_type_display }}</td>
+                    <td><span class="badge">{{ eq.get_status_display }}</span></td>
+                    <td>{{ eq.created_at|date:"M d, Y" }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="card-text">No enquiries matched your email address yet.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

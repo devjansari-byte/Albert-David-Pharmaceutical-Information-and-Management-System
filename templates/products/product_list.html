@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Pharmaceutical Products — AlbertDavidPIMS{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow-pill">Formulations</span>
+        <h1 class="page-title">Pharmaceutical Products</h1>
+        <p class="page-lead">Search active formulations by product name, generic compound, SKU code, or dosage category.</p>
+      </div>
+      <a href="{% url 'enquiries:create' %}" class="btn btn-primary btn-sm">Request Product Info</a>
+    </div>
+
+    <form method="get" class="filter-bar" aria-label="Filter pharmaceutical products">
+      <div style="flex: 1 1 240px;">
+        <input type="search" name="q" value="{{ search_query }}" placeholder="Search by name, generic, or SKU..." aria-label="Search products" />
+      </div>
+      <div style="flex: 0 1 220px;">
+        <select name="category" aria-label="Filter by category">
+          <option value="">All Categories</option>
+          {% for value, label in categories %}
+            <option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+      {% if search_query or selected_category %}
+        <a href="{% url 'products:list' %}" class="btn btn-secondary btn-sm">Reset</a>
+      {% endif %}
+    </form>
+
+    {% if products %}
+      <div class="card-grid">
+        {% for product in products %}
+          <article class="card">
+            {% if product.product_image %}
+              <img src="{{ product.product_image.url }}" alt="{{ product.name }}" class="product-thumb" />
+            {% endif %}
+            <span class="badge">{{ product.get_category_display }}</span>
+            <h2 class="card-title">{{ product.name }}</h2>
+            <div class="card-meta">
+              {% if product.generic_name %}{{ product.generic_name }} · {% endif %}
+              {{ product.dosage_form }} ({{ product.strength }}) · SKU {{ product.sku_code }}
+            </div>
+            <p class="card-text">{{ product.description|truncatewords:22 }}</p>
+            <div class="hero-cta-group">
+              <a href="{% url 'products:detail' product.slug %}" class="btn btn-secondary btn-sm">Details</a>
+              <a href="{% url 'enquiries:create' %}?product={{ product.pk }}" class="btn btn-ghost btn-sm">Enquire</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="form-card">
+        <h2 class="card-title">No matching products found</h2>
+        <p class="card-text" style="margin-top: 8px;">Try clearing your filters or run <code>python manage.py seed_pims</code> to load sample catalog entries.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

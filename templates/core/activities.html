@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block title %}Company Activities - AlbertDavidPIMS{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow-pill">Company Activities</span>
+        <h1 class="page-title">Company Activities &amp; Milestones</h1>
+        <p class="page-lead">
+          Community health programs, quality qualification updates, clinician briefings, and operational highlights.
+        </p>
+      </div>
+      <div class="hero-cta-group">
+        <a href="{% url 'products:list' %}" class="btn btn-secondary btn-sm">View Products</a>
+        <a href="{% url 'enquiries:create' %}" class="btn btn-primary btn-sm">Submit Enquiry</a>
+      </div>
+    </div>
+
+    <form method="get" class="filter-bar" aria-label="Filter company activities">
+      <div style="flex: 0 1 260px;">
+        <select name="type" aria-label="Filter by activity type">
+          <option value="">All Activity Types</option>
+          {% for value, label in activity_types %}
+            <option value="{{ value }}" {% if selected_type == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+      {% if selected_type %}
+        <a href="{% url 'core:activities' %}" class="btn btn-secondary btn-sm">Reset</a>
+      {% endif %}
+    </form>
+
+    {% if activities %}
+      <div class="card-grid">
+        {% for activity in activities %}
+          <article class="card">
+            {% if activity.cover_image %}
+              <img src="{{ activity.cover_image.url }}" alt="{{ activity.title }}" class="product-thumb" />
+            {% else %}
+              <div class="media-placeholder-box" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="4" width="18" height="16" rx="2" />
+                  <circle cx="8.5" cy="9.5" r="1.5" />
+                  <path d="M21 16l-5-5-4 4-2-2-7 7" />
+                </svg>
+                <span>{{ activity.get_activity_type_display }}</span>
+              </div>
+            {% endif %}
+            <span class="badge">{{ activity.get_activity_type_display }}</span>
+            <h2 class="card-title">{{ activity.title }}</h2>
+            <div class="card-meta">{{ activity.event_date|date:"M d, Y" }}{% if activity.location %} &middot; {{ activity.location }}{% endif %}</div>
+            <p class="card-text">{{ activity.summary }}</p>
+            <a href="{% url 'core:activity_detail' activity.slug %}" class="btn btn-secondary btn-sm">Read Summary</a>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="form-card">
+        <h2 class="card-title">No published activities match this filter</h2>
+        <p class="card-text" style="margin-top: 6px;">Try viewing all activity categories or browse our product catalog.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

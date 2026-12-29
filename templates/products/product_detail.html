@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} — AlbertDavidPIMS{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div style="margin-bottom: 18px;">
+      <a href="{% url 'products:list' %}" class="btn btn-secondary btn-sm">&larr; Back to Products</a>
+    </div>
+    <div class="form-card" style="max-width: 860px;">
+      {% if product.product_image %}
+        <img src="{{ product.product_image.url }}" alt="{{ product.name }}" class="product-thumb" style="height: 260px; margin-bottom: 18px;" />
+      {% endif %}
+      <span class="badge">{{ product.get_category_display }}</span>
+      <h1 class="page-title" style="margin-top: 10px;">{{ product.name }}</h1>
+      {% if product.generic_name %}
+        <p class="page-lead">{{ product.generic_name }}</p>
+      {% endif %}
+
+      <div class="table-wrap" style="margin: 20px 0;">
+        <table>
+          <tbody>
+            <tr><th>SKU Code</th><td>{{ product.sku_code }}</td></tr>
+            <tr><th>Dosage Form</th><td>{{ product.dosage_form }}</td></tr>
+            <tr><th>Strength</th><td>{{ product.strength }}</td></tr>
+            <tr><th>Pack Size</th><td>{{ product.pack_size|default:"Standard commercial pack" }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="color: var(--text-muted); margin-bottom: 24px;">{{ product.description }}</p>
+      <a href="{% url 'enquiries:create' %}?product={{ product.pk }}" class="btn btn-primary btn-lg">Send Product Enquiry</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

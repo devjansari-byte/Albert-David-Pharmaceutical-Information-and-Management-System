@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}{{ activity.title }} - AlbertDavidPIMS{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div style="margin-bottom: 18px;">
+      <a href="{% url 'core:activities' %}" class="btn btn-secondary btn-sm">&larr; Back to Activities</a>
+    </div>
+    <div class="form-card" style="max-width: 860px;">
+      {% if activity.cover_image %}
+        <img src="{{ activity.cover_image.url }}" alt="{{ activity.title }}" class="product-thumb" style="height: 260px; margin-bottom: 18px;" />
+      {% endif %}
+      <span class="badge">{{ activity.get_activity_type_display }}</span>
+      <h1 class="page-title" style="margin-top: 10px;">{{ activity.title }}</h1>
+      <div class="card-meta" style="margin-bottom: 14px;">
+        {{ activity.event_date|date:"F d, Y" }}{% if activity.location %} &middot; {{ activity.location }}{% endif %}
+      </div>
+      <p class="page-lead" style="margin-bottom: 16px;">{{ activity.summary }}</p>
+      <p style="color: var(--text-muted); margin-bottom: 24px;">{{ activity.details }}</p>
+      <div class="hero-cta-group">
+        <a href="{% url 'products:list' %}" class="btn btn-secondary btn-sm">Explore Products</a>
+        <a href="{% url 'enquiries:create' %}" class="btn btn-primary btn-sm">Submit Enquiry</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

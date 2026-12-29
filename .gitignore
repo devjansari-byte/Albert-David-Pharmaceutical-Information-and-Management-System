@@ -1,0 +1,29 @@
+# Python / Virtual Environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Local Environment, Secrets & Database
+.env
+.env.*
+!.env.example
+.django_secret_key
+db.sqlite3
+db.sqlite3-journal
+
+# Media Uploads & Collected Static
+media/*
+!media/.gitkeep
+staticfiles/
+
+# Node / Editor / OS Artifacts
+node_modules/
+*.code-workspace
+.DS_Store
+Thumbs.db
+*.log

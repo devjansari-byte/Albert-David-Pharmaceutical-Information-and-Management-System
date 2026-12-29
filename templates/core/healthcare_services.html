@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Healthcare Services - AlbertDavidPIMS{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow-pill">Healthcare Services</span>
+        <h1 class="page-title">Healthcare Services &amp; Capabilities</h1>
+        <p class="page-lead">
+          Supporting hospitals, institutional buyers, and brand partners with WHO-GMP manufacturing, analytical testing, regulatory support, and cold-chain logistics.
+        </p>
+      </div>
+      <div class="hero-cta-group">
+        <a href="{% url 'products:list' %}" class="btn btn-secondary btn-sm">View Products</a>
+        <a href="{% url 'enquiries:create' %}" class="btn btn-primary btn-sm">Submit Service Enquiry</a>
+      </div>
+    </div>
+
+    <form method="get" class="filter-bar" aria-label="Filter healthcare services">
+      <div style="flex: 0 1 260px;">
+        <select name="category" aria-label="Filter service category">
+          <option value="">All Healthcare Service Areas</option>
+          {% for value, label in categories %}
+            <option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+      {% if selected_category %}
+        <a href="{% url 'core:healthcare_services' %}" class="btn btn-secondary btn-sm">Reset</a>
+      {% endif %}
+    </form>
+
+    {% if services %}
+      <div class="card-grid" style="margin-bottom: 28px;">
+        {% for service in services %}
+          <article class="card">
+            <span class="badge">{{ service.get_category_display }}</span>
+            <h2 class="card-title">{{ service.title }}</h2>
+            <p class="card-text">{{ service.summary }}</p>
+            <div class="hero-cta-group">
+              <a href="{% url 'services:detail' service.slug %}" class="btn btn-secondary btn-sm">Service Details</a>
+              <a href="{% url 'enquiries:create' %}" class="btn btn-ghost btn-sm">Enquire</a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="form-card" style="margin-bottom: 28px;">
+        <h2 class="card-title">No services match this category</h2>
+        <p class="card-text" style="margin-top: 6px;">Reset the filter or contact our team directly for custom healthcare requirements.</p>
+      </div>
+    {% endif %}
+
+    <div class="form-card" style="max-width: none;">
+      <h2 class="card-title">Explore Formulations or Request a Technical Consultation</h2>
+      <p class="card-text" style="margin: 8px 0 16px;">
+        Looking for specific product strengths, stability profiles, or contract manufacturing availability?
+      </p>
+      <div class="hero-cta-group">
+        <a href="{% url 'products:list' %}" class="btn btn-secondary btn-sm">Browse Pharmaceutical Products</a>
+        <a href="{% url 'core:contact' %}" class="btn btn-primary btn-sm">Contact Our Team</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

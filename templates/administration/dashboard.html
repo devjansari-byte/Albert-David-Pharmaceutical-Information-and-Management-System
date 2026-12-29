@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Administration Hub — AlbertDavidPIMS{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow-pill">Staff Access</span>
+        <h1 class="page-title">PIMS Administration Hub</h1>
+        <p class="page-lead">Review enquiries, approve distributors, and publish pharmaceutical products with media uploads.</p>
+      </div>
+      <a href="{% url 'admin:index' %}" class="btn btn-secondary btn-sm">Open Django Admin</a>
+    </div>
+
+    <div class="proof-grid" style="margin-bottom: 32px;">
+      <div class="proof-card">
+        <span class="proof-value">{{ metrics.products }}</span>
+        <span class="proof-title">Products</span>
+        <span class="proof-desc">{{ metrics.services }} active service lines registered.</span>
+      </div>
+      <div class="proof-card">
+        <span class="proof-value">{{ metrics.pending_enquiries }}</span>
+        <span class="proof-title">New Enquiries</span>
+        <span class="proof-desc">{{ metrics.enquiries }} total enquiries logged.</span>
+      </div>
+      <div class="proof-card">
+        <span class="proof-value">{{ metrics.pending_distributors }}</span>
+        <span class="proof-title">Pending Distributors</span>
+        <span class="proof-desc">{{ metrics.distributors }} total partners · {{ metrics.customers }} customer users.</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 28px;">
+      <h2 class="card-title">Recent Enquiries</h2>
+      {% if enquiries %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Sender</th><th>Type</th><th>Product</th><th>Status</th><th>Update</th></tr>
+            </thead>
+            <tbody>
+              {% for eq in enquiries %}
+                <tr>
+                  <td><strong>{{ eq.full_name }}</strong><br /><span class="card-meta">{{ eq.email }}</span></td>
+                  <td>{{ eq.get_enquiry_type_display }}</td>
+                  <td>{{ eq.product.name|default:"General" }}</td>
+                  <td><span class="badge">{{ eq.get_status_display }}</span></td>
+                  <td>
+                    <form method="post" action="{% url 'administration:update_enquiry_status' eq.pk %}" class="inline-form">
+                      {% csrf_token %}
+                      <select name="status" aria-label="Status for {{ eq.full_name }}">
+                        {% for val, lbl in enquiry_statuses %}
+                          <option value="{{ val }}" {% if eq.status == val %}selected{% endif %}>{{ lbl }}</option>
+                        {% endfor %}
+                      </select>
+                      <button type="submit" class="btn btn-secondary btn-sm">Save</button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="card-text">No enquiries submitted yet.</p>
+      {% endif %}
+    </div>
+
+    <div class="card" style="margin-bottom: 28px;">
+      <h2 class="card-title">Distributor Applications &amp; Directory</h2>
+      {% if distributors %}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Company</th><th>Region / City</th><th>License</th><th>Status</th><th>Action</th></tr>
+            </thead>
+            <tbody>
+              {% for dist in distributors %}
+                <tr>
+                  <td><strong>{{ dist.company_name }}</strong><br /><span class="card-meta">{{ dist.contact_person }}</span></td>
+                  <td>{{ dist.region }} / {{ dist.city }}</td>
+                  <td>{{ dist.license_number }}</td>
+                  <td><span class="badge">{{ dist.get_status_display }}</span></td>
+                  <td>
+                    <form method="post" action="{% url 'administration:update_distributor_status' dist.pk %}" class="inline-form">
+                      {% csrf_token %}
+                      <select name="status" aria-label="Status for {{ dist.company_name }}">
+                        {% for val, lbl in distributor_statuses %}
+                          <option value="{{ val }}" {% if dist.status == val %}selected{% endif %}>{{ lbl }}</option>
+                        {% endfor %}
+                      </select>
+                      <button type="submit" class="btn btn-secondary btn-sm">Update</button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      {% else %}
+        <p class="card-text">No distributor records registered yet.</p>
+      {% endif %}
+    </div>
+
+    <div class="form-card">
+      <h2 class="card-title" style="margin-bottom: 14px;">Add Pharmaceutical Product</h2>
+      <form method="post" action="{% url 'administration:create_product' %}" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {% include "includes/form_fields.html" with form=product_form %}
+        <button type="submit" class="btn btn-primary btn-sm">Save Product</button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

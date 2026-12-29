@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Sign In — AlbertDavidPIMS{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="form-card" style="max-width: 480px;">
+      <span class="eyebrow-pill">Customer Access</span>
+      <h1 class="page-title">Sign In</h1>
+      <p class="page-lead" style="margin-bottom: 20px;">Access your AlbertDavidPIMS customer portal and enquiry records.</p>
+      <form method="post" novalidate>
+        {% csrf_token %}
+        {% include "includes/form_fields.html" with form=form %}
+        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Sign In</button>
+      </form>
+      <p class="help-text" style="margin-top: 16px;">
+        New customer? <a href="{% url 'customers:register' %}" style="color: var(--accent-primary); font-weight: 600;">Create an account</a>
+      </p>
+    </div>
+  </div>
+</section>
+{% endblock %}

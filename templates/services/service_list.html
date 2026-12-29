@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Services — AlbertDavidPIMS{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow-pill">Capabilities</span>
+        <h1 class="page-title">Pharmaceutical Services</h1>
+        <p class="page-lead">Manufacturing, analytical quality assurance, regulatory compliance, and distribution services.</p>
+      </div>
+      <a href="{% url 'enquiries:create' %}" class="btn btn-primary btn-sm">Inquire About Services</a>
+    </div>
+
+    <form method="get" class="filter-bar" aria-label="Filter pharmaceutical services">
+      <div style="flex: 0 1 260px;">
+        <select name="category" aria-label="Filter service category">
+          <option value="">All Service Areas</option>
+          {% for value, label in categories %}
+            <option value="{{ value }}" {% if selected_category == value %}selected{% endif %}>{{ label }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+      {% if selected_category %}
+        <a href="{% url 'services:list' %}" class="btn btn-secondary btn-sm">Reset</a>
+      {% endif %}
+    </form>
+
+    {% if services %}
+      <div class="card-grid">
+        {% for service in services %}
+          <article class="card">
+            <span class="badge">{{ service.get_category_display }}</span>
+            <h2 class="card-title">{{ service.title }}</h2>
+            <p class="card-text">{{ service.summary }}</p>
+            <a href="{% url 'services:detail' service.slug %}" class="btn btn-secondary btn-sm">View Service</a>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="form-card">
+        <h2 class="card-title">No services published yet</h2>
+        <p class="card-text">Run <code>python manage.py seed_pims</code> or add services in the Django Admin.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

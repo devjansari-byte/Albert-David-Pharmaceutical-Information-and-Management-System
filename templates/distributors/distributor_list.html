@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Authorized Distributors — AlbertDavidPIMS{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow-pill">Partner Network</span>
+        <h1 class="page-title">Authorized Distributors</h1>
+        <p class="page-lead">Verified regional pharmaceutical distribution partners approved by administration.</p>
+      </div>
+      <a href="{% url 'distributors:apply' %}" class="btn btn-primary btn-sm">Apply as Distributor</a>
+    </div>
+
+    <form method="get" class="filter-bar" aria-label="Filter distributors by region">
+      <div style="flex: 0 1 240px;">
+        <select name="region" aria-label="Filter by region">
+          <option value="">All Regions</option>
+          {% for region_name in regions %}
+            <option value="{{ region_name }}" {% if selected_region == region_name %}selected{% endif %}>{{ region_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+      {% if selected_region %}
+        <a href="{% url 'distributors:list' %}" class="btn btn-secondary btn-sm">Reset</a>
+      {% endif %}
+    </form>
+
+    {% if distributors %}
+      <div class="card-grid">
+        {% for dist in distributors %}
+          <article class="card">
+            <span class="badge badge--success">{{ dist.region }}</span>
+            <h2 class="card-title">{{ dist.company_name }}</h2>
+            <div class="card-meta">{{ dist.city }} · License {{ dist.license_number }}</div>
+            <p class="card-text">
+              Contact: {{ dist.contact_person }}<br />
+              Email: {{ dist.email }}<br />
+              Phone: {{ dist.phone }}
+            </p>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="form-card">
+        <h2 class="card-title">No approved distributors match this filter</h2>
+        <p class="card-text">Pending applications appear after approval in the Administration Hub.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

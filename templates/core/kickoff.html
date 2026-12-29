@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}Project Kickoff &amp; Weekly Review - AlbertDavidPIMS{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow-pill">Discovery</span>
+        <h1 class="page-title">Project Kickoff &amp; Weekly Review Plan</h1>
+        <p class="page-lead">
+          Kickoff agenda, client content and asset inputs, team responsibilities, and weekly review schedule for AlbertDavidPIMS.
+        </p>
+      </div>
+      <div class="hero-cta-group">
+        <a href="{% url 'core:sitemap' %}" class="btn btn-secondary btn-sm">Requirements &amp; Sitemap</a>
+        <a href="{% url 'core:ui_ux' %}" class="btn btn-primary btn-sm">UI/UX Design Notes</a>
+      </div>
+    </div>
+
+    <div class="card-grid card-grid--2" style="margin-bottom: 24px;">
+      <article class="card">
+        <span class="badge">Client Inputs</span>
+        <h2 class="card-title">Content &amp; Assets Needed</h2>
+        <p class="card-text">
+          Brand guidelines (logo files, colors, typography), approved homepage copy and partner logos, pharmaceutical product specifications with packaging photos, and initial regional distributor records.
+        </p>
+      </article>
+      <article class="card">
+        <span class="badge badge--muted">Sign-off</span>
+        <h2 class="card-title">Kickoff Deliverables</h2>
+        <p class="card-text">
+          Done when the kickoff meeting is completed, Kickoff Notes are shared with action items and asset dates, and the recurring weekly review slot is agreed.
+        </p>
+      </article>
+    </div>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <h2 class="card-title">Kickoff Agenda</h2>
+      <div class="table-wrap" style="margin-top: 8px;">
+        <table>
+          <thead>
+            <tr><th>Duration</th><th>Topic</th><th>Expected Outcome</th></tr>
+          </thead>
+          <tbody>
+            {% for row in agenda %}
+              <tr>
+                <td><strong>{{ row.slot }}</strong></td>
+                <td>{{ row.topic }}</td>
+                <td>{{ row.outcome }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Weekly Review Schedule</h2>
+      <div class="table-wrap" style="margin-top: 8px;">
+        <table>
+          <thead>
+            <tr><th>Week</th><th>Focus</th><th>Deliverables Reviewed</th></tr>
+          </thead>
+          <tbody>
+            {% for row in weekly_plan %}
+              <tr>
+                <td><strong>{{ row.week }}</strong></td>
+                <td>{{ row.focus }}</td>
+                <td>{{ row.deliverable }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

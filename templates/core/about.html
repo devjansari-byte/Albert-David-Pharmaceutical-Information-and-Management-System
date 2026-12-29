@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}About the Company - AlbertDavidPIMS{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow-pill">About the Company</span>
+        <h1 class="page-title">About Albert David &amp; PIMS</h1>
+        <p class="page-lead">
+          Dedicated to dependable pharmaceutical formulations, WHO-GMP manufacturing standards, transparent distributor partnerships, and responsive medical enquiry support.
+        </p>
+      </div>
+      <div class="hero-cta-group">
+        <a href="{% url 'products:list' %}" class="btn btn-primary btn-sm">View Products</a>
+        <a href="{% url 'enquiries:create' %}" class="btn btn-secondary btn-sm">Submit Enquiry</a>
+      </div>
+    </div>
+
+    <div class="card-grid card-grid--2" style="margin-bottom: 28px;">
+      <article class="card">
+        <span class="badge">Company Introduction</span>
+        <h2 class="card-title">Quality-Driven Pharmaceutical Supply</h2>
+        <p class="card-text">
+          AlbertDavidPIMS brings product specifications, healthcare service capabilities, distributor records, and customer communications into a single structured portal for clinicians, stockists, and institutional buyers.
+        </p>
+      </article>
+      <article class="card">
+        <span class="badge">Standards &amp; Compliance</span>
+        <h2 class="card-title">Manufacturing &amp; Quality Assurance</h2>
+        <p class="card-text">
+          Operations prioritize cleanroom sterility controls, analytical stability verification, traceable batch documentation, and GDP-compliant distribution across regional supply depots.
+        </p>
+      </article>
+    </div>
+
+    <div class="proof-grid" style="margin-bottom: 32px;">
+      <div class="proof-card">
+        <span class="proof-value">{{ stats.products }}</span>
+        <span class="proof-title">Active Formulations</span>
+        <span class="proof-desc">Listed across oral solids, liquids, and parenteral lines.</span>
+      </div>
+      <div class="proof-card">
+        <span class="proof-value">{{ stats.services }}</span>
+        <span class="proof-title">Healthcare Services</span>
+        <span class="proof-desc">Covering manufacturing, QC testing, and cold-chain logistics.</span>
+      </div>
+      <div class="proof-card">
+        <span class="proof-value">{{ stats.activities }}</span>
+        <span class="proof-title">Published Activities</span>
+        <span class="proof-desc">Medical outreach, quality audits, and formulary briefings.</span>
+      </div>
+    </div>
+
+    <div class="card-grid">
+      <article class="card">
+        <span class="badge">Products</span>
+        <h2 class="card-title">Pharmaceutical Catalog</h2>
+        <p class="card-text">Search formulations by SKU, generic name, dosage form, and therapeutic category.</p>
+        <a href="{% url 'products:list' %}" class="btn btn-secondary btn-sm">Explore Products</a>
+      </article>
+      <article class="card">
+        <span class="badge">Services</span>
+        <h2 class="card-title">Healthcare Services</h2>
+        <p class="card-text">Review contract manufacturing, analytical QA, regulatory, and cold-chain capabilities.</p>
+        <a href="{% url 'core:healthcare_services' %}" class="btn btn-secondary btn-sm">View Healthcare Services</a>
+      </article>
+      <article class="card">
+        <span class="badge">Activities</span>
+        <h2 class="card-title">Company Activities</h2>
+        <p class="card-text">Stay updated on community health initiatives, plant qualifications, and clinical sessions.</p>
+        <a href="{% url 'core:activities' %}" class="btn btn-secondary btn-sm">Browse Activities</a>
+      </article>
+    </div>
+
+    <div class="form-card" style="max-width: none; margin-top: 28px;">
+      <h2 class="card-title">Need Product Literature or Partnership Details?</h2>
+      <p class="card-text" style="margin: 8px 0 18px;">
+        Reach our team directly via the Contact page or submit a structured enquiry linked to any active product.
+      </p>
+      <div class="hero-cta-group">
+        <a href="{% url 'core:contact' %}" class="btn btn-primary btn-sm">Contact Us</a>
+        <a href="{% url 'enquiries:create' %}" class="btn btn-secondary btn-sm">Send Enquiry</a>
+        <a href="{% url 'core:sitemap' %}" class="btn btn-ghost btn-sm">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

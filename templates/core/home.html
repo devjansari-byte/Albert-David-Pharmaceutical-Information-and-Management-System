@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block title %}AlbertDavidPIMS - Pharmaceutical Information &amp; Partner Portal{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow-pill">Pharmaceutical Portal</span>
+      <h1 class="hero-title">Pharmaceutical Products, Services &amp; Partner Portal</h1>
+      <p class="hero-subtitle">
+        Browse active formulations, explore WHO-GMP manufacturing and analytical QA services, follow company healthcare activities, or contact our enquiry desk.
+      </p>
+      <div class="hero-cta-group">
+        <a href="{% url 'products:list' %}" class="btn btn-primary btn-lg">Explore Products</a>
+        <a href="{% url 'enquiries:create' %}" class="btn btn-secondary btn-lg">Submit Enquiry</a>
+      </div>
+    </div>
+
+    <div class="media-frame">
+      <div class="media-frame__topbar">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        <span>AlbertDavidPIMS Portal</span>
+      </div>
+      <div class="media-frame__body">
+        <div class="module-chip-grid">
+          <a href="{% url 'products:list' %}" class="module-chip">
+            <strong>Products Catalog</strong>
+            <span>Formulations, SKUs &amp; dosage details</span>
+          </a>
+          <a href="{% url 'core:healthcare_services' %}" class="module-chip">
+            <strong>Healthcare Services</strong>
+            <span>GMP manufacturing &amp; QA testing</span>
+          </a>
+          <a href="{% url 'core:activities' %}" class="module-chip">
+            <strong>Company Activities</strong>
+            <span>Medical outreach &amp; facility updates</span>
+          </a>
+          <a href="{% url 'distributors:list' %}" class="module-chip">
+            <strong>Distributors</strong>
+            <span>Authorized stockists &amp; onboarding</span>
+          </a>
+        </div>
+        <div class="module-chip" style="display:flex; justify-content:space-between; align-items:center; gap: 12px;">
+          <div>
+            <strong>Contact &amp; Customer Portal</strong>
+            <span>Reach our team or track submitted enquiries</span>
+          </div>
+          <a href="{% url 'core:contact' %}" class="btn btn-secondary btn-sm">Contact Us</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trust-bar">
+  <div class="container">
+    <p class="trust-label">Quality Standards &amp; Authorized Distribution Network</p>
+
+    <div class="logo-strip" aria-label="Quality standards and approved partners">
+      <div class="logo-slot"><span>WHO-GMP Certified</span></div>
+      <div class="logo-slot"><span>ISO Quality Labs</span></div>
+      <div class="logo-slot"><span>GDP Cold-Chain</span></div>
+      <div class="logo-slot"><span>Regulatory QA</span></div>
+      {% for dist in approved_distributors %}
+        <div class="logo-slot"><span>{{ dist.company_name }}</span></div>
+      {% empty %}
+        <div class="logo-slot"><span>Hospital Supply</span></div>
+        <div class="logo-slot"><span>Regional Depots</span></div>
+      {% endfor %}
+      {% if approved_distributors|length == 1 %}
+        <div class="logo-slot"><span>Regional Depots</span></div>
+      {% endif %}
+    </div>
+
+    <div class="proof-grid">
+      <div class="proof-card">
+        <span class="proof-value">{{ stats.products }}</span>
+        <span class="proof-title">Active Formulations</span>
+        <span class="proof-desc">Tablets, capsules, injectables, and oral syrups in the catalog.</span>
+      </div>
+      <div class="proof-card">
+        <span class="proof-value">{{ stats.services }}</span>
+        <span class="proof-title">Healthcare Services</span>
+        <span class="proof-desc">Contract manufacturing, quality assurance, and cold-chain logistics.</span>
+      </div>
+      <div class="proof-card">
+        <span class="proof-value">{{ stats.distributors }}</span>
+        <span class="proof-title">Approved Distributors</span>
+        <span class="proof-desc">Drug-licensed partners vetted before listing in the directory.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if featured_products %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <h2 class="page-title" style="font-size:26px;">Featured Formulations</h2>
+        <p class="page-lead">Selected pharmaceutical products available in our catalog.</p>
+      </div>
+      <a href="{% url 'products:list' %}" class="btn btn-secondary btn-sm">View All Products</a>
+    </div>
+    <div class="card-grid">
+      {% for product in featured_products %}
+        <article class="card">
+          <span class="badge">{{ product.get_category_display }}</span>
+          <h3 class="card-title">{{ product.name }}</h3>
+          <div class="card-meta">{{ product.dosage_form }} &middot; {{ product.strength }} &middot; SKU {{ product.sku_code }}</div>
+          <p class="card-text">{{ product.description|truncatewords:20 }}</p>
+          <a href="{% url 'products:detail' product.slug %}" class="btn btn-secondary btn-sm">View Details</a>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if featured_services or recent_activities %}
+<section class="page-section" style="padding-top: 0;">
+  <div class="container">
+    <div class="card-grid card-grid--2">
+      <div class="card">
+        <span class="badge">Healthcare Services</span>
+        <h2 class="card-title">Manufacturing, Quality &amp; Logistics</h2>
+        <p class="card-text">
+          Explore sterile and non-sterile production capabilities, stability studies, regulatory documentation, and regional distribution support.
+        </p>
+        <div class="hero-cta-group">
+          <a href="{% url 'core:healthcare_services' %}" class="btn btn-secondary btn-sm">Healthcare Services</a>
+          <a href="{% url 'enquiries:create' %}" class="btn btn-ghost btn-sm">Request Consultation</a>
+        </div>
+      </div>
+      <div class="card">
+        <span class="badge">Company Activities</span>
+        <h2 class="card-title">Outreach, Quality Audits &amp; Updates</h2>
+        <p class="card-text">
+          Read recent medical outreach camps, facility environmental qualifications, and regional hospital formulary updates.
+        </p>
+        <div class="hero-cta-group">
+          <a href="{% url 'core:activities' %}" class="btn btn-secondary btn-sm">View Company Activities</a>
+          <a href="{% url 'core:about' %}" class="btn btn-ghost btn-sm">About the Company</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

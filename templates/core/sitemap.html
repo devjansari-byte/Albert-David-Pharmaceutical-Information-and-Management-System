@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Requirements &amp; Sitemap - AlbertDavidPIMS{% endblock %}
+
+{% block content %}
+<section class="page-section">
+  <div class="container">
+    <div class="page-header">
+      <div>
+        <span class="eyebrow-pill">Discovery</span>
+        <h1 class="page-title">Requirements &amp; Sitemap</h1>
+        <p class="page-lead">
+          Application pages, admin modules, and open schedule notes for AlbertDavidPIMS. Built with standard Django views, forms, and ORM models.
+        </p>
+      </div>
+      <div class="hero-cta-group">
+        <a href="{% url 'core:kickoff' %}" class="btn btn-secondary btn-sm">Kickoff &amp; Review Plan</a>
+        <a href="{% url 'core:ui_ux' %}" class="btn btn-primary btn-sm">UI/UX Design Notes</a>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <h2 class="card-title">Website Pages</h2>
+      <div class="table-wrap" style="margin-top: 8px;">
+        <table>
+          <thead>
+            <tr><th>Route</th><th>App</th><th>Access</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            {% for item in website_pages %}
+              <tr>
+                <td><a href="{{ item.route }}" style="color: var(--accent-primary); font-weight: 600;">{{ item.route }}</a></td>
+                <td><span class="badge">{{ item.module }}</span></td>
+                <td>{{ item.access }}</td>
+                <td>{{ item.purpose }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <h2 class="card-title">Admin Modules</h2>
+      <div class="table-wrap" style="margin-top: 8px;">
+        <table>
+          <thead>
+            <tr><th>Route</th><th>App</th><th>Access</th><th>Capabilities</th></tr>
+          </thead>
+          <tbody>
+            {% for item in admin_modules %}
+              <tr>
+                <td><a href="{{ item.route }}" style="color: var(--accent-primary); font-weight: 600;">{{ item.route }}</a></td>
+                <td><span class="badge">{{ item.module }}</span></td>
+                <td>{{ item.access }}</td>
+                <td>{{ item.purpose }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="card-title">Schedule &amp; Scope Notes</h2>
+      <div class="table-wrap" style="margin-top: 8px;">
+        <table>
+          <thead>
+            <tr><th>Item</th><th>Note</th></tr>
+          </thead>
+          <tbody>
+            {% for note in clarifications %}
+              <tr>
+                <td><strong>{{ note.topic }}</strong></td>
+                <td>{{ note.detail }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,153 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}AlbertDavidPIMS{% endblock %}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}" />
+  <link rel="stylesheet" href="{% static 'css/main.css' %}" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="{% url 'core:home' %}" class="brand-slot">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <rect x="2" y="2" width="9" height="9" rx="2" fill="currentColor" />
+            <rect x="13" y="2" width="9" height="9" rx="4.5" fill="currentColor" opacity="0.55" />
+            <rect x="2" y="13" width="20" height="9" rx="2" fill="currentColor" opacity="0.28" />
+          </svg>
+        </span>
+        <span>AlbertDavidPIMS</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary Navigation">
+        <a href="{% url 'core:home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}is-current{% endif %}">Home</a>
+        <a href="{% url 'core:about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}is-current{% endif %}">About</a>
+        <a href="{% url 'products:list' %}" class="nav-link {% if request.resolver_match.app_name == 'products' %}is-current{% endif %}">Products</a>
+        <a href="{% url 'core:healthcare_services' %}" class="nav-link {% if request.resolver_match.url_name == 'healthcare_services' or request.resolver_match.app_name == 'services' %}is-current{% endif %}">Healthcare Services</a>
+        <a href="{% url 'core:activities' %}" class="nav-link {% if request.resolver_match.url_name == 'activities' or request.resolver_match.url_name == 'activity_detail' %}is-current{% endif %}">Activities</a>
+        <a href="{% url 'distributors:list' %}" class="nav-link {% if request.resolver_match.app_name == 'distributors' %}is-current{% endif %}">Distributors</a>
+        <a href="{% url 'core:contact' %}" class="nav-link {% if request.resolver_match.url_name == 'contact' %}is-current{% endif %}">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        {% if user.is_authenticated %}
+          {% if user.is_staff %}
+            <a href="{% url 'administration:dashboard' %}" class="btn btn-secondary btn-sm btn-desktop">Admin Hub</a>
+          {% endif %}
+          <a href="{% url 'customers:portal' %}" class="btn btn-primary btn-sm btn-desktop">Portal</a>
+        {% else %}
+          <a href="{% url 'customers:login' %}" class="btn btn-secondary btn-sm btn-desktop">Sign In</a>
+          <a href="{% url 'enquiries:create' %}" class="btn btn-primary btn-sm btn-desktop">Enquiry</a>
+        {% endif %}
+        <button type="button" id="mobile-menu-toggle" class="mobile-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle navigation menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <nav class="mobile-nav" aria-label="Mobile Navigation">
+        <a href="{% url 'core:home' %}" class="mobile-nav-link">Home</a>
+        <a href="{% url 'core:about' %}" class="mobile-nav-link">About the Company</a>
+        <a href="{% url 'products:list' %}" class="mobile-nav-link">Products</a>
+        <a href="{% url 'core:healthcare_services' %}" class="mobile-nav-link">Healthcare Services</a>
+        <a href="{% url 'core:activities' %}" class="mobile-nav-link">Company Activities</a>
+        <a href="{% url 'distributors:list' %}" class="mobile-nav-link">Distributors</a>
+        <a href="{% url 'core:contact' %}" class="mobile-nav-link">Contact</a>
+        <a href="{% url 'enquiries:create' %}" class="mobile-nav-link">Submit Enquiry</a>
+        {% if user.is_authenticated %}
+          <a href="{% url 'customers:portal' %}" class="btn btn-primary btn-sm">Customer Portal</a>
+          {% if user.is_staff %}
+            <a href="{% url 'administration:dashboard' %}" class="btn btn-secondary btn-sm">Admin Hub</a>
+          {% endif %}
+        {% else %}
+          <a href="{% url 'customers:login' %}" class="btn btn-secondary btn-sm">Customer Sign In</a>
+          <a href="{% url 'customers:register' %}" class="btn btn-primary btn-sm">Create Account</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  {% if messages %}
+    <div class="container messages-wrap">
+      {% for message in messages %}
+        <div class="alert {% if message.tags == 'error' %}alert-error{% elif message.tags == 'success' %}alert-success{% endif %}" role="status">
+          {{ message }}
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="{% url 'core:home' %}" class="brand-slot brand-slot--light">
+            <span class="brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <rect x="2" y="2" width="9" height="9" rx="2" fill="currentColor" />
+                <rect x="13" y="2" width="9" height="9" rx="4.5" fill="currentColor" opacity="0.65" />
+                <rect x="2" y="13" width="20" height="9" rx="2" fill="currentColor" opacity="0.35" />
+              </svg>
+            </span>
+            <span>AlbertDavidPIMS</span>
+          </a>
+          <p class="footer-summary">
+            Pharmaceutical information management for formulations, healthcare services, company updates, distributors, and customer enquiries.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Company &amp; Catalog</h2>
+          <ul class="footer-links">
+            <li><a href="{% url 'core:home' %}">Home</a></li>
+            <li><a href="{% url 'core:about' %}">About the Company</a></li>
+            <li><a href="{% url 'products:list' %}">Pharmaceutical Products</a></li>
+            <li><a href="{% url 'core:healthcare_services' %}">Healthcare Services</a></li>
+            <li><a href="{% url 'core:activities' %}">Company Activities</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Partners &amp; Access</h2>
+          <ul class="footer-links">
+            <li><a href="{% url 'distributors:list' %}">Authorized Distributors</a></li>
+            <li><a href="{% url 'distributors:apply' %}">Distributor Onboarding</a></li>
+            <li><a href="{% url 'customers:portal' %}">Customer Portal</a></li>
+            <li><a href="{% url 'administration:dashboard' %}">Administration Hub</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-heading">Contact &amp; Planning</h2>
+          <ul class="footer-links">
+            <li><a href="{% url 'core:contact' %}">Contact Us</a></li>
+            <li><a href="{% url 'enquiries:create' %}">Submit an Enquiry</a></li>
+            <li><a href="{% url 'core:sitemap' %}">Requirements &amp; Sitemap</a></li>
+            <li><a href="{% url 'core:kickoff' %}">Kickoff &amp; Weekly Plan</a></li>
+            <li><a href="{% url 'core:ui_ux' %}">UI/UX Design Notes</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 AlbertDavidPIMS. All rights reserved.</span>
+        <span><a href="{% url 'admin:index' %}">Django Admin</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>
